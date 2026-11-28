@@ -1,9 +1,13 @@
 extends Node
 
+
 var peer_tcp := StreamPeerTCP.new()
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	PBT.read_sint(5)
+	PBT.write_sint(-3)
+	
 	
 	var error = peer_tcp.connect_to_host("127.0.0.1",5000)
 	if error != OK:
@@ -24,7 +28,21 @@ func _ready() -> void:
 		print("Erro no envio: ", error)
 	else:
 		print("Mensagem eviada com sucesso !")
-
+	
+	peer_tcp.poll()
+	var resposta = peer_tcp.get_data(12)
+	print("Resposta: ",resposta)
+	print(resposta[1].get_string_from_ascii())
+	
+	peer_tcp.poll()
+	var pedido = BindMethod.new("GetVersion","dfproto.EmptyMessage","dfproto.StringMessage")
+	print(pedido.request())
+	error = peer_tcp.put_data(pedido.request())
+	if error != OK:
+		print("Erro no envio: ", error)
+	else:
+		print("Mensagem eviada com sucesso !")
+	
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
@@ -34,4 +52,4 @@ func _process(delta: float) -> void:
 		print("Tamanho da resposta: ", tamanho_resposta)
 		var resposta = peer_tcp.get_data(tamanho_resposta)
 		print("Resposta: ",resposta)
-		print(resposta[1].get_string_from_ascii())
+		print(resposta[1].hex_encode())
