@@ -1,5 +1,5 @@
 
-<img src=".\Docs\Images\gfv_LOGO.png">
+<img src="./Docs/Images/gfv_LOGO.png">
 
 <div align="center">
 
