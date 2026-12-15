@@ -19,30 +19,18 @@ func _init(p_method:String, p_input_msg:String, p_output_msg:String, p_plugin:St
 func request() -> PackedByteArray:
 	var package = PackedByteArray([])
 	
-	#Estrutura os bytes do method
-	package.append(PBT.make_tag(FIELDS.METHOD,Global.WIRE_TYPES.LENGTH_DELIMITED))
-	var method_bytes = self.method.to_ascii_buffer()
-	package.append(len(method_bytes))
-	package.append_array(method_bytes)
+	#Structure the bytes of method
+	PBT.variable_to_bytes(package,FIELDS.METHOD,self.method,Global.WIRE_TYPES.LENGTH_DELIMITED)
 	
-	#Estrutura os bytes do input_msg
-	package.append(PBT.make_tag(FIELDS.INPUT_MSG,Global.WIRE_TYPES.LENGTH_DELIMITED))
-	var input_msg_bytes = self.input_msg.to_ascii_buffer()
-	package.append(len(input_msg_bytes))
-	package.append_array(input_msg_bytes)
+	#Structure the bytes of input_msg
+	PBT.variable_to_bytes(package,FIELDS.INPUT_MSG,self.input_msg,Global.WIRE_TYPES.LENGTH_DELIMITED)
 	
-	#Estrutura os bytes do output_msg
-	package.append(PBT.make_tag(FIELDS.OUTPUT_MSG,Global.WIRE_TYPES.LENGTH_DELIMITED))
-	var output_msg_bytes = self.output_msg.to_ascii_buffer()
-	package.append(len(output_msg_bytes))
-	package.append_array(output_msg_bytes)
+	#Structure the bytes of output_msg
+	PBT.variable_to_bytes(package,FIELDS.OUTPUT_MSG,self.output_msg,Global.WIRE_TYPES.LENGTH_DELIMITED)
 	
-	#Estrutura os bytes do plugin
+	#Structure the bytes of plugin
 	if plugin:
-		var plugin_bytes = self.plugin.to_ascii_buffer()
-		package.append(len(plugin_bytes))
-		package.append_array(plugin_bytes)
-		package.append(PBT.make_tag(FIELDS.PLUGIN,Global.WIRE_TYPES.LENGTH_DELIMITED))
+		PBT.variable_to_bytes(package,FIELDS.PLUGIN,self.plugin,Global.WIRE_TYPES.LENGTH_DELIMITED)
 	
 	print(package.hex_encode())
 	
@@ -53,6 +41,9 @@ func request() -> PackedByteArray:
 	print(header.hex_encode())
 	
 	return header + package
+
+func reply(p_tcp_package: PackedByteArray):
+	pass
 	
 	
 	

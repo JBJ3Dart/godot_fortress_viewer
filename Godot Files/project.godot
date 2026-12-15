@@ -19,6 +19,8 @@ config/icon="res://icon.svg"
 
 PBT="*uid://c0721vdgli4bw"
 Global="*uid://47ynelifl8dj"
+dfproto="*uid://cxkxw4tjolsir"
+TcpManager="*uid://djxkwxe4p31sf"
 
 [display]
 
