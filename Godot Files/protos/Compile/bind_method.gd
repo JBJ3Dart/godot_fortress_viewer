@@ -10,6 +10,14 @@ var input_msg : String
 var output_msg : String
 var plugin : String
 
+var list_variables := {
+	FIELDS.METHOD : "method",
+	FIELDS.INPUT_MSG : "input_msg",
+	FIELDS.OUTPUT_MSG : "output_msg",
+	FIELDS.PLUGIN : "plugin",
+	
+}
+
 func _init(p_method:String, p_input_msg:String, p_output_msg:String, p_plugin:String = "") -> void:
 	self.method = p_method
 	self.input_msg = p_input_msg
@@ -41,9 +49,3 @@ func request() -> PackedByteArray:
 	print(header.hex_encode())
 	
 	return header + package
-
-func reply(p_tcp_package: PackedByteArray):
-	pass
-	
-	
-	
