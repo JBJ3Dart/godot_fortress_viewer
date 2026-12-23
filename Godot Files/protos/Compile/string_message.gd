@@ -1,11 +1,11 @@
 class_name StringMessage
-extends RefCounted
+extends Message
 
 enum FIELDS {VALUE = 1}
 
 var value : String
 
-func _init(p_value:String) -> void:
+func set_variables(p_value:String) -> void:
 	self.value = p_value
 
 func packing() -> PackedByteArray:

@@ -1,5 +1,5 @@
 class_name CoreBindRequest
-extends RefCounted
+extends Message
 
 enum FIELDS {METHOD = 1, INPUT_MSG, OUTPUT_MSG, PLUGIN}
 
@@ -16,11 +16,12 @@ var list_variables := {
 	
 }
 
-func _init(p_method:String, p_input_msg:String, p_output_msg:String, p_plugin:String = "") -> void:
+func set_variables(p_method:String, p_input_msg:String, p_output_msg:String, p_plugin:String = "") -> void:
 	self.method = p_method
 	self.input_msg = p_input_msg
 	self.output_msg = p_output_msg
 	self.plugin = p_plugin
+
 
 func packing() -> PackedByteArray:
 	var package = PackedByteArray([])

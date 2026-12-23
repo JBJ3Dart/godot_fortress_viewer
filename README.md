@@ -35,7 +35,11 @@ Read more to learn about both Protobuff and the DFHack Remote API:
 
 ~~BindMethod Request~~
 
-BindMethod Reply
+~~BindMethod Reply~~
+
+~~Conversation Thread~~
+
+Others RPC Methods
 
 </div>
 

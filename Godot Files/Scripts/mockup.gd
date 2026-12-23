@@ -3,9 +3,8 @@ extends Node3D
 var version : String
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	version = dfproto.GetVersion()
-	print(version)
+	print("O id do GetVersion é: ",await dfproto.BindMethod("GetVersion","dfproto.EmptyMessage","dfproto.StringMessage"))
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
+func _process(delta: float) -> void: 
+	if Input.is_action_pressed("Botão teste"):
+		print("O id do GetVersion é: ",await dfproto.BindMethod("GetVersion","dfproto.EmptyMessage","dfproto.StringMessage"))
